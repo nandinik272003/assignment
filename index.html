@@ -1,0 +1,122 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Text Changer</title>
+    <style>
+        body{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: rgb(171, 170, 170); 
+            /* background-image: url(https://static.vecteezy.com/system/resources/thumbnails/031/624/617/small/a-green-wall-with-a-white-background-ai-generated-photo.jpg);  */
+           background-repeat: no-repeat;
+           background-size: cover;
+           background-position: center;
+        }
+        .card{
+           width: 600px;
+            margin: 20px auto;
+            border-radius: 30px; 
+            background-color: rgb(247, 246, 245);
+            height: 200px;
+            cursor: pointer;
+            text-align:center;
+            padding: 10px;
+            height: 200px;
+        }
+        .color{
+            background-color: rgb(0, 7, 7);
+            color: beige;
+            
+        }
+        .color:hover{
+        
+            background-color: rgb(251, 24, 24);
+        }
+        .btn-box{
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .btn{
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    </style>
+</head>
+<body>
+    <div class="card">
+    <h2 id="x">Nandini K</h2>
+    <p id="y" >My name is Nandini K I am currently pursuing my Bachelor of Engineering in Computer Science. </p>
+    <button onclick="a()" class="color">Profile  Change</button>
+    </div>
+    <h2>Theme Change</h2>
+    <div class="btn">
+        <button onclick="b()">Light Mode</button>
+        <button onclick="c()">Dark Mode</button>
+    </div><br><br>
+    <div>
+        <h2>Image Toggle</h2>
+        <img id="change"src="https://upload.wikimedia.org/wikipedia/en/2/2f/Jerry_Mouse.png"><br><br>
+        <button onclick="d()">Change image</button>
+    </div><br><br>
+
+<div id="box"></div>
+        <button onclick="e()">Add Paragraph</button><br><br>
+
+        <h2>Skill List</h2>
+        <input type="text" id="skill" placeholder="Enter a Skill">
+        <button onclick="f">click</button>
+        <ul id="list"></ul>
+    
+    
+    <script>
+        function a(){
+             document.getElementById("x").innerHTML="Nandu "
+        document.getElementById("x").style.color="green"
+       document.getElementById("y").innerHTML=" I am passionate about technology and interested in web development and learning new programming skills."
+    
+     document.getElementById("y").style.color="blue";
+     document.body
+        }  
+        function b(){
+            document.body.style.backgroundColor="white";
+            document.body.style.color="black";
+        }
+        function c(){
+            document.body.style.backgroundColor="black";
+            document.body.style.color="white";
+        }
+        function d(){
+            var img=document.getElementById("change");
+
+            if(img.src==="https://upload.wikimedia.org/wikipedia/en/2/2f/Jerry_Mouse.png") {
+                img.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc1aDezzY2xvK6a6o03nuPXtY1WtiquHGl6Q&s";
+            }else{
+                img.src="https://upload.wikimedia.org/wikipedia/en/2/2f/Jerry_Mouse.png"
+            }
+        }
+        let count=1;
+        function e(){
+            let p=document.createElement("p");
+            p.textContent=" Paragraph "+count;
+            document.getElementById("box").appendChild(p);
+            count++;
+        }
+        function f() { 
+            let skill=document.getElementById("skill").value;
+            if(skill.trim()===""){
+                alert("Plase enter a skill!")
+                return;
+            }
+            let li=document.createElement("li");
+            li.textContent=skill;
+            document.getElementById("list").appendChild(li);
+            document.getElementById("skill").value="";
+         }       
+    </script>
+</body>
+</html> 
+
